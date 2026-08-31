@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SovereignOps — evidence-first on-premise agentic AI workbench" />
+    <title>SovereignOps AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <strong>SovereignOps</strong>
+            <small>AI INSPECTION ASSISTANT</small>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <span class="eyebrow">WORKSPACE</span>
+          <button class="workspace-button">
+            <span class="workspace-icon">12</span>
+            <span><strong>MRPL · Unit 12</strong><small>Internal operations</small></span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">⌂</span><span>Operations</span>
+          </button>
+          <button class="nav-item" data-view="evidence">
+            <span class="nav-icon">▤</span><span>Documents</span><b id="nav-doc-count">0</b>
+          </button>
+          <button class="nav-item" data-view="deliverables">
+            <span class="nav-icon">□</span><span>Reports</span>
+          </button>
+          <button class="nav-item" data-view="governance">
+            <span class="nav-icon">◇</span><span>Privacy &amp; Security</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="security-card">
+          <div class="security-orbit"><i></i></div>
+          <div>
+            <span>YOUR DATA STAYS HERE</span>
+            <strong id="side-security-status">Monitoring</strong>
+          </div>
+        </div>
+        <div class="operator">
+          <span class="avatar">AR</span>
+          <span><strong>Area Reviewer</strong><small>Maintenance · L2</small></span>
+          <button aria-label="Operator menu">•••</button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <span class="breadcrumb">Viewing <b id="view-label">Operations</b></span>
+          </div>
+          <div class="topbar-actions">
+            <div class="network-pill" id="network-pill">
+              <span class="pulse-dot"></span>
+              <span><b id="external-count">0</b> external connections</span>
+            </div>
+            <button class="icon-button" id="refresh-button" aria-label="Refresh status">↻</button>
+            <button class="outline-button" id="reset-button">Start over</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view active" id="view-overview">
+            <div class="page-heading">
+              <div>
+                <span class="section-kicker">GET STARTED</span>
+                <h1>Decisions backed by evidence.<br /><em>Kept on your computer.</em></h1>
+                <p>Turn confidential reports, drawings and sensor data into verified maintenance actions — in three simple steps.</p>
+              </div>
+              <div class="heading-meta">
+                <span>STATUS</span>
+                <strong><i></i> Ready to start</strong>
+                <small id="ledger-short">Activity log · not started</small>
+              </div>
+            </div>
+
+            <div class="steps-guide" id="steps-guide">
+              <div class="step-item" data-step="1">
+                <span class="step-dot">1</span>
+                <div><strong>Add documents</strong><small>Try the samples or upload your own</small></div>
+              </div>
+              <i class="step-line"></i>
+              <div class="step-item" data-step="2">
+                <span class="step-dot">2</span>
+                <div><strong>Run the check</strong><small>The AI reviews everything for you</small></div>
+              </div>
+              <i class="step-line"></i>
+              <div class="step-item" data-step="3">
+                <span class="step-dot">3</span>
+                <div><strong>Get your report</strong><small>Review findings and download files</small></div>
+              </div>
+            </div>
+
+            <div class="overview-grid">
+              <article class="mission-card panel">
+                <div class="panel-label-row">
+                  <span class="panel-label">GUIDED WORKFLOW</span>
+                  <span class="classification" title="Internal document classification">INTERNAL</span>
+                </div>
+                <div class="mission-title">
+                  <span class="asset-mark">P<span>101</span></span>
+                  <div>
+                    <h2>Inspection → Approval</h2>
+                    <p>Correlate field evidence, governing SOP and condition data for pump P-101A.</p>
+                  </div>
+                </div>
+                <div class="workflow-line">
+                  <div><b>1</b><span>Read documents</span></div><i></i>
+                  <div><b>2</b><span>Find evidence</span></div><i></i>
+                  <div><b>3</b><span>Check the numbers</span></div><i></i>
+                  <div><b>4</b><span>Create report</span></div>
+                </div>
+                <div class="mission-actions">
+                  <button class="primary-button" id="load-demo-button">
+                    <span>Try with sample documents</span><b>→</b>
+                  </button>
+                  <button class="ghost-button" id="run-button" disabled>Run inspection agent</button>
+                </div>
+                <p class="actions-hint" id="actions-hint">Start with the sample documents below, or upload your own on the Documents page.</p>
+                <div class="run-progress hidden" id="run-progress">
+                  <div class="progress-head"><span id="progress-label">Reading your documents</span><b id="progress-percent">12%</b></div>
+                  <div class="progress-track"><i id="progress-bar"></i></div>
+                  <small>Every step is recorded automatically, so you can check it later</small>
+                </div>
+              </article>
+
+              <article class="proof-card panel">
+                <div class="panel-label-row">
+                  <span class="panel-label">PRIVACY PROOF</span>
+                  <span class="live-label"><i></i> LIVE</span>
+                </div>
+                <div class="proof-number"><strong id="proof-count">0</strong><span>requests sent<br />to the internet</span></div>
+                <div class="network-graph" aria-hidden="true">
+                  <svg viewBox="0 0 460 88" preserveAspectRatio="none">
+                    <path class="graph-grid" d="M0 18H460 M0 44H460 M0 70H460" />
+                    <path class="graph-line" d="M0 66 C55 65,60 66,110 65 S175 66,220 65 S290 67,345 65 S410 66,460 65" />
+                    <circle cx="450" cy="65" r="4" />
+                  </svg>
+                </div>
+                <div class="proof-stats">
+                  <div><span>Setting</span><strong id="policy-value">App checks itself</strong></div>
+                  <div><span>Outside lookups</span><strong id="dns-value">0</strong></div>
+                  <div><span>Activity log</span><strong id="ledger-valid">Verified</strong></div>
+                </div>
+                <button class="panel-link" data-view-link="governance">See the full privacy report <span>↗</span></button>
+              </article>
+            </div>
+
+            <div class="stat-strip">
+              <div><span>Pieces of evidence</span><strong id="stat-documents">0</strong><small>found on this computer</small></div>
+              <div><span>AI helpers used</span><strong>3</strong><small>each with one job</small></div>
+              <div><span>Findings with proof</span><strong id="stat-supported">—</strong><small>linked to a document</small></div>
+              <div><span>Safety mode</span><strong class="word-stat">ALWAYS ON</strong><small>needs your approval</small></div>
+            </div>
+
+            <div id="run-results" class="run-results hidden">
+              <div class="section-title-row">
+                <div><span class="section-kicker">YOUR RESULTS</span><h2>Verified findings</h2></div>
+                <span class="completed-chip">✓ Done</span>
+              </div>
+              <div class="results-grid">
+                <div class="findings-column" id="findings-list"></div>
+                <div class="route-column panel">
+                  <div class="panel-label-row"><span class="panel-label">AI MODELS USED</span><span class="route-count">3 tasks</span></div>
+                  <div id="routes-list"></div>
+                </div>
+              </div>
+
+              <div class="execution-panel panel">
+                <div class="panel-label-row"><span class="panel-label">WHAT HAPPENED, STEP BY STEP</span><span id="run-duration">—</span></div>
+                <div class="timeline" id="timeline-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-evidence">
+            <div class="subpage-heading">
+              <div><span class="section-kicker">YOUR FILES STAY LOCAL</span><h1>Documents</h1><p>Every extracted detail keeps its source, page and location, so you can always check where it came from.</p></div>
+              <label class="upload-button">＋ Upload your files<input id="file-upload" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.txt,.md,.csv,.svg" /></label>
+            </div>
+            <div id="document-grid" class="document-grid"></div>
+            <div class="evidence-panel panel hidden" id="evidence-panel">
+              <div class="panel-label-row"><span class="panel-label">EVIDENCE FROM YOUR LATEST CHECK</span><span id="evidence-count">0 items</span></div>
+              <div id="evidence-list" class="evidence-list"></div>
+            </div>
+          </section>
+
+          <section class="view" id="view-deliverables">
+            <div class="subpage-heading">
+              <div><span class="section-kicker">YOUR FILES</span><h1>Reports &amp; downloads</h1><p>Each file shows exactly which evidence it's based on.</p></div>
+            </div>
+            <div id="artifact-grid" class="artifact-grid"></div>
+          </section>
+
+          <section class="view" id="view-governance">
+            <div class="subpage-heading">
+              <div><span class="section-kicker">PRIVACY &amp; SECURITY</span><h1>Privacy &amp; security</h1><p>See exactly what data left this computer (nothing) and how we can prove it.</p></div>
+              <span class="completed-chip" id="governance-mode">Monitoring</span>
+            </div>
+            <div class="governance-grid">
+              <article class="governance-hero panel">
+                <span class="panel-label">NETWORK ACTIVITY</span>
+                <div class="ring-meter"><div><strong id="gov-outbound">0</strong><small>SENT TO THE INTERNET</small></div></div>
+                <h2>Nothing has been sent to the internet</h2>
+                <p id="scope-note"></p>
+              </article>
+              <article class="policy-panel panel">
+                <span class="panel-label">WHAT'S PROTECTING YOUR DATA</span>
+                <div class="control-list">
+                  <div><i class="ok">✓</i><span><strong>AI runs on this computer only</strong><small>It never sends your documents to an outside AI service</small></span></div>
+                  <div><i class="ok">✓</i><span><strong>Temporary files are deleted automatically</strong><small>Nothing is left behind after each run</small></span></div>
+                  <div><i class="ok">✓</i><span><strong>Every report can be verified</strong><small>Each file includes proof of exactly how it was created</small></span></div>
+                  <div><i class="warn">!</i><span><strong id="firewall-control">Network-level proof needs the full setup</strong><small>This extra layer is part of the full deployment, not this quick demo</small></span></div>
+                </div>
+              </article>
+            </div>
+            <article class="audit-panel panel">
+              <div class="panel-label-row"><span class="panel-label">ACTIVITY LOG (CAN'T BE FAKED)</span><span id="audit-head">Not started</span></div>
+              <div id="audit-table" class="audit-table"></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="evidence-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <span class="section-kicker">WHERE THIS CAME FROM</span>
+      <h2 id="dialog-title">Evidence</h2>
+      <div class="source-meta" id="dialog-meta"></div>
+      <blockquote id="dialog-text"></blockquote>
+      <div class="bbox-visual"><span id="bbox-region"></span><small>Highlighted area</small></div>
+      <a id="dialog-source-link" class="primary-button" target="_blank" rel="noreferrer">Open the original document <b>↗</b></a>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

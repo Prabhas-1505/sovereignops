@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+runtime/uploads/*
+runtime/artifacts/*
+runtime/state.json
+runtime/*.json
+runtime/pycache/
+runtime/matplotlib/
+!runtime/uploads/.gitkeep
+!runtime/artifacts/.gitkeep

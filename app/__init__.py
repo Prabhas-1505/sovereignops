@@ -1,0 +1,2 @@
+"""SovereignOps AI application package."""
+

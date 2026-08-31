@@ -1,0 +1,37 @@
+services:
+  workbench:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SOVEREIGNOPS_DEPLOYMENT: container
+      SOVEREIGNOPS_EGRESS_POLICY: gateway-blocked
+      OLLAMA_BASE_URL: http://model-runtime:11434
+    volumes:
+      - ./runtime:/app/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      - model-runtime
+    networks:
+      - sovereign-internal
+
+  model-runtime:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - sovereign-internal
+
+networks:
+  sovereign-internal:
+    internal: true
+
+volumes:
+  ollama_models:
+
