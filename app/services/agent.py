@@ -23,11 +23,11 @@ class InspectionAgent:
         self.router = router
         self.ledger = ledger
         self.artifacts = artifacts
-        self.sandbox = RestrictedPythonRunner()
+        self.sandbox = RestrictedPythonRunner() #  this is a temporary solution until we have a proper sandbox serviceand it also shows us restricted behavior of the code analysis model
 
-    def run(self, state: WorkspaceState) -> RunResult:
+    def run(self, state: WorkspaceState) -> RunResult:# main function to run the agent
         if not state.documents:
-            raise ValueError("Load or upload evidence before starting an agent run")
+            raise ValueError("Load or upload evidence before starting an agent run")# we gp for evidence first because we need to have the documents to analyze
         self._validate_flagship_bundle(state)
         started = time.perf_counter()
         self.ledger.append(
@@ -35,7 +35,7 @@ class InspectionAgent:
             "agent.run.started",
             {"workflow": "inspection-to-approval", "document_count": len(state.documents)},
         )
-
+         # it tells us which model to use for each task and what type of input it expects, and it also tells us which model is preferred for each task
         routes = [
             self.router.route("document_vision", ["image", "drawing"]),
             self.router.route("grounded_reasoning", ["reasoning", "structured-output"]),
@@ -56,7 +56,7 @@ class InspectionAgent:
         sensor_document = next(
             (document for document in state.documents if document.name.lower().endswith(".csv")),
             None,
-        )
+        ) 
         if sensor_document is None:
             raise ValueError("A sensor CSV is required for the verification workflow")
         sandbox_result = self.sandbox.run_sensor_analysis(Path(sensor_document.path))

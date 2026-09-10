@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SovereignOps — evidence-first on-premise agentic AI workbench" />
+    <meta name="description" content="SovereignOps — evidence-based inspection and maintenance assistant, kept on your computer" />
     <title>SovereignOps AI</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -14,31 +14,33 @@
           <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
           <div>
             <strong>SovereignOps</strong>
-            <small>AI INSPECTION ASSISTANT</small>
+            <small data-i18n="brand-tagline">INSPECTION &amp; MAINTENANCE</small>
           </div>
         </div>
 
         <div class="workspace-switcher">
-          <span class="eyebrow">WORKSPACE</span>
+          <span class="eyebrow" data-i18n="sidebar-plant-unit">PLANT / UNIT</span>
           <button class="workspace-button">
             <span class="workspace-icon">12</span>
-            <span><strong>MRPL · Unit 12</strong><small>Internal operations</small></span>
+            <span><strong>MRPL · Unit 12</strong><small data-i18n="sidebar-department">Mechanical Maintenance</small></span>
             <span class="chevron">⌄</span>
           </button>
         </div>
 
         <nav class="nav-list" aria-label="Primary navigation">
+          <span class="nav-group-label" data-i18n="nav-group-work">WORK</span>
           <button class="nav-item active" data-view="overview">
-            <span class="nav-icon">⌂</span><span>Operations</span>
+            <span class="nav-icon">⌂</span><span data-i18n="nav-home">Home</span>
           </button>
           <button class="nav-item" data-view="evidence">
-            <span class="nav-icon">▤</span><span>Documents</span><b id="nav-doc-count">0</b>
+            <span class="nav-icon">▤</span><span data-i18n="nav-documents">Documents</span><b id="nav-doc-count">0</b>
           </button>
           <button class="nav-item" data-view="deliverables">
-            <span class="nav-icon">□</span><span>Reports</span>
+            <span class="nav-icon">□</span><span data-i18n="nav-reports">Reports</span>
           </button>
+          <span class="nav-group-label" data-i18n="nav-group-system">SYSTEM</span>
           <button class="nav-item" data-view="governance">
-            <span class="nav-icon">◇</span><span>Privacy &amp; Security</span>
+            <span class="nav-icon">◇</span><span data-i18n="nav-privacy">Privacy &amp; Security</span>
           </button>
         </nav>
 
@@ -46,29 +48,30 @@
         <div class="security-card">
           <div class="security-orbit"><i></i></div>
           <div>
-            <span>YOUR DATA STAYS HERE</span>
-            <strong id="side-security-status">Monitoring</strong>
+            <span data-i18n="security-your-data">YOUR DATA STAYS HERE</span>
+            <strong id="side-security-status">Checking</strong>
           </div>
         </div>
         <div class="operator">
           <span class="avatar">AR</span>
-          <span><strong>Area Reviewer</strong><small>Maintenance · L2</small></span>
-          <button aria-label="Operator menu">•••</button>
+          <span><strong>Area Reviewer</strong><small data-i18n="operator-role">Maintenance · L2</small></span>
+          <button aria-label="Operator menu" data-i18n-aria="operator-menu-aria">•••</button>
         </div>
       </aside>
 
       <main class="main-panel">
         <header class="topbar">
           <div>
-            <span class="breadcrumb">Viewing <b id="view-label">Operations</b></span>
+            <span class="breadcrumb"><span data-i18n="breadcrumb-viewing">Viewing</span> <b id="view-label">Home</b></span>
           </div>
           <div class="topbar-actions">
+            <button class="icon-button lang-toggle" id="lang-toggle" aria-label="Switch language" title="Switch language">हिंदी</button>
             <div class="network-pill" id="network-pill">
               <span class="pulse-dot"></span>
-              <span><b id="external-count">0</b> external connections</span>
+              <span><b id="external-count">0</b> <span data-i18n="network-pill-label">sent to the internet</span></span>
             </div>
-            <button class="icon-button" id="refresh-button" aria-label="Refresh status">↻</button>
-            <button class="outline-button" id="reset-button">Start over</button>
+            <button class="icon-button" id="refresh-button" aria-label="Refresh status" data-i18n-aria="refresh-aria">↻</button>
+            <button class="outline-button" id="reset-button" data-i18n="reset-button">Start over</button>
           </div>
         </header>
 
@@ -76,73 +79,108 @@
           <section class="view active" id="view-overview">
             <div class="page-heading">
               <div>
-                <span class="section-kicker">GET STARTED</span>
-                <h1>Decisions backed by evidence.<br /><em>Kept on your computer.</em></h1>
-                <p>Turn confidential reports, drawings and sensor data into verified maintenance actions — in three simple steps.</p>
+                <span class="section-kicker" data-i18n="kicker-get-started">GET STARTED</span>
+                <h1 data-i18n="hero-title">Inspection &amp; Maintenance Assistant</h1>
+                <p data-i18n="hero-sub">Verify technical findings using your existing reports, SOPs, drawings and sensor data.</p>
               </div>
               <div class="heading-meta">
-                <span>STATUS</span>
-                <strong><i></i> Ready to start</strong>
-                <small id="ledger-short">Activity log · not started</small>
+                <span data-i18n="status-label">STATUS</span>
+                <strong><i></i> <span data-i18n="status-ready-to-start">Ready to start</span></strong>
+                <small id="ledger-short">What happened · not started</small>
               </div>
             </div>
+
+            <div class="what-to-do">
+              <span class="section-kicker" data-i18n="kicker-what-to-do">WHAT WOULD YOU LIKE TO DO?</span>
+              <div class="action-cards">
+                <button class="action-card" id="action-card-start">
+                  <span class="action-icon">▤</span>
+                  <div>
+                    <h3 data-i18n="action-start-title">Start New Inspection</h3>
+                    <p data-i18n="action-start-desc">Upload inspection records and supporting documents.</p>
+                  </div>
+                </button>
+                <button class="action-card" id="action-card-verify">
+                  <span class="action-icon">✓</span>
+                  <div>
+                    <h3 data-i18n="action-verify-title">Verify Existing Finding</h3>
+                    <p data-i18n="action-verify-desc">Check whether a maintenance recommendation is supported by evidence.</p>
+                  </div>
+                </button>
+                <button class="action-card" id="action-card-report">
+                  <span class="action-icon">□</span>
+                  <div>
+                    <h3 data-i18n="action-report-title">Generate Approval Report</h3>
+                    <p data-i18n="action-report-desc">Prepare an evidence-backed report for review.</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <section class="pending-actions hidden" id="pending-actions-section">
+              <div class="section-title-row">
+                <div><span class="section-kicker" data-i18n="kicker-my-work">MY WORK</span><h2 data-i18n="pending-actions-title">Pending Actions</h2></div>
+              </div>
+              <div id="pending-actions-list" class="pending-actions-list"></div>
+            </section>
 
             <div class="steps-guide" id="steps-guide">
               <div class="step-item" data-step="1">
                 <span class="step-dot">1</span>
-                <div><strong>Add documents</strong><small>Try the samples or upload your own</small></div>
+                <div><strong data-i18n="step1-title">Upload records</strong><small data-i18n="step1-sub">Try the samples or upload your own</small></div>
               </div>
               <i class="step-line"></i>
               <div class="step-item" data-step="2">
                 <span class="step-dot">2</span>
-                <div><strong>Run the check</strong><small>The AI reviews everything for you</small></div>
+                <div><strong data-i18n="step2-title">Start verification</strong><small data-i18n="step2-sub">The system checks everything for you</small></div>
               </div>
               <i class="step-line"></i>
               <div class="step-item" data-step="3">
                 <span class="step-dot">3</span>
-                <div><strong>Get your report</strong><small>Review findings and download files</small></div>
+                <div><strong data-i18n="step3-title">Review &amp; approve</strong><small data-i18n="step3-sub">Confirm findings and download the report</small></div>
               </div>
             </div>
 
             <div class="overview-grid">
               <article class="mission-card panel">
                 <div class="panel-label-row">
-                  <span class="panel-label">GUIDED WORKFLOW</span>
-                  <span class="classification" title="Internal document classification">INTERNAL</span>
+                  <span class="panel-label" data-i18n="kicker-guided-workflow">GUIDED WORKFLOW</span>
+                  <span class="classification" title="Internal document classification" data-i18n="classification-internal">INTERNAL</span>
                 </div>
                 <div class="mission-title">
                   <span class="asset-mark">P<span>101</span></span>
                   <div>
-                    <h2>Inspection → Approval</h2>
-                    <p>Correlate field evidence, governing SOP and condition data for pump P-101A.</p>
+                    <h2 data-i18n="mission-title">Inspection → approval</h2>
+                    <p data-i18n="mission-desc">Correlate field evidence, governing SOP and condition data for pump P-101A.</p>
                   </div>
                 </div>
                 <div class="workflow-line">
-                  <div><b>1</b><span>Read documents</span></div><i></i>
-                  <div><b>2</b><span>Find evidence</span></div><i></i>
-                  <div><b>3</b><span>Check the numbers</span></div><i></i>
-                  <div><b>4</b><span>Create report</span></div>
+                  <div><b>1</b><span data-i18n="workflow-step1">Read documents</span></div><i></i>
+                  <div><b>2</b><span data-i18n="workflow-step2">Verify evidence</span></div><i></i>
+                  <div><b>3</b><span data-i18n="workflow-step3">Verify technical data</span></div><i></i>
+                  <div><b>4</b><span data-i18n="workflow-step4">Generate report</span></div>
                 </div>
                 <div class="mission-actions">
                   <button class="primary-button" id="load-demo-button">
-                    <span>Try with sample documents</span><b>→</b>
+                    <span data-i18n="load-demo-button">Try with sample documents</span><b>→</b>
                   </button>
-                  <button class="ghost-button" id="run-button" disabled>Run inspection agent</button>
+                  <button class="ghost-button" id="run-button" disabled data-i18n="start-verification-button">Start Verification</button>
                 </div>
-                <p class="actions-hint" id="actions-hint">Start with the sample documents below, or upload your own on the Documents page.</p>
+                <p class="actions-hint" id="actions-hint">Start with the sample documents below, or upload your own records on the Documents page.</p>
                 <div class="run-progress hidden" id="run-progress">
-                  <div class="progress-head"><span id="progress-label">Reading your documents</span><b id="progress-percent">12%</b></div>
+                  <div class="progress-head"><span id="progress-label">Reading inspection records</span><b id="progress-percent">12%</b></div>
                   <div class="progress-track"><i id="progress-bar"></i></div>
-                  <small>Every step is recorded automatically, so you can check it later</small>
+                  <small data-i18n="progress-note">Every step is recorded automatically, so you can check it later</small>
                 </div>
               </article>
 
               <article class="proof-card panel">
                 <div class="panel-label-row">
-                  <span class="panel-label">PRIVACY PROOF</span>
-                  <span class="live-label"><i></i> LIVE</span>
+                  <span class="panel-label" data-i18n="kicker-privacy-proof">PRIVACY PROOF</span>
+                  <span class="live-label"><i></i> <span data-i18n="live-label">LIVE</span></span>
                 </div>
-                <div class="proof-number"><strong id="proof-count">0</strong><span>requests sent<br />to the internet</span></div>
+                <p class="proof-lede" data-i18n="proof-lede">Your documents stay on this computer.</p>
+                <div class="proof-number"><strong id="proof-count">0</strong><span data-i18n-html="proof-number-label">requests sent<br />to the internet</span></div>
                 <div class="network-graph" aria-hidden="true">
                   <svg viewBox="0 0 460 88" preserveAspectRatio="none">
                     <path class="graph-grid" d="M0 18H460 M0 44H460 M0 70H460" />
@@ -151,36 +189,37 @@
                   </svg>
                 </div>
                 <div class="proof-stats">
-                  <div><span>Setting</span><strong id="policy-value">App checks itself</strong></div>
-                  <div><span>Outside lookups</span><strong id="dns-value">0</strong></div>
-                  <div><span>Activity log</span><strong id="ledger-valid">Verified</strong></div>
+                  <div><span data-i18n="proof-setting">Setting</span><strong id="policy-value">App checks itself</strong></div>
+                  <div><span data-i18n="proof-outside-lookups">Outside lookups</span><strong id="dns-value">0</strong></div>
+                  <div><span data-i18n="proof-what-happened">What happened</span><strong id="ledger-valid">Verified</strong></div>
                 </div>
-                <button class="panel-link" data-view-link="governance">See the full privacy report <span>↗</span></button>
+                <button class="panel-link" data-view-link="governance"><span data-i18n="privacy-report-link">View Privacy &amp; Security Report</span> <span>↗</span></button>
               </article>
             </div>
 
             <div class="stat-strip">
-              <div><span>Pieces of evidence</span><strong id="stat-documents">0</strong><small>found on this computer</small></div>
-              <div><span>AI helpers used</span><strong>3</strong><small>each with one job</small></div>
-              <div><span>Findings with proof</span><strong id="stat-supported">—</strong><small>linked to a document</small></div>
-              <div><span>Safety mode</span><strong class="word-stat">ALWAYS ON</strong><small>needs your approval</small></div>
+              <div><span data-i18n="stat-evidence-label">Pieces of evidence</span><strong id="stat-documents">0</strong><small data-i18n="stat-evidence-note">found on this computer</small></div>
+              <div><span data-i18n="stat-automated-label">Automated Checks</span><strong>3</strong><small data-i18n="stat-automated-note">each explainable, one job</small></div>
+              <div><span data-i18n="stat-verified-label">Verified Findings</span><strong id="stat-supported">—</strong><small data-i18n="stat-verified-note">linked to a document</small></div>
+              <div><span data-i18n="stat-approval-label">Approval Required</span><strong class="word-stat" data-i18n="stat-approval-value">ALWAYS ON</strong><small data-i18n="stat-approval-note">officer decision needed</small></div>
             </div>
 
             <div id="run-results" class="run-results hidden">
               <div class="section-title-row">
-                <div><span class="section-kicker">YOUR RESULTS</span><h2>Verified findings</h2></div>
-                <span class="completed-chip">✓ Done</span>
+                <div><span class="section-kicker" data-i18n="kicker-your-results">YOUR RESULTS</span><h2 data-i18n="results-heading">Verified Findings</h2></div>
+                <span class="completed-chip" data-i18n="chip-done">✓ Done</span>
               </div>
+              <p class="results-note" data-i18n-html="results-note">System Verification → Evidence Confirmed → <b>Officer Review</b> → Approval → Final Report. Each finding below needs your decision before the report is final.</p>
               <div class="results-grid">
                 <div class="findings-column" id="findings-list"></div>
                 <div class="route-column panel">
-                  <div class="panel-label-row"><span class="panel-label">AI MODELS USED</span><span class="route-count">3 tasks</span></div>
+                  <div class="panel-label-row"><span class="panel-label" data-i18n="automated-checks-used">AUTOMATED CHECKS USED</span><span class="route-count" data-i18n="route-count-label">3 tasks</span></div>
                   <div id="routes-list"></div>
                 </div>
               </div>
 
               <div class="execution-panel panel">
-                <div class="panel-label-row"><span class="panel-label">WHAT HAPPENED, STEP BY STEP</span><span id="run-duration">—</span></div>
+                <div class="panel-label-row"><span class="panel-label" data-i18n="steps-history">WHAT HAPPENED, STEP BY STEP</span><span id="run-duration">—</span></div>
                 <div class="timeline" id="timeline-list"></div>
               </div>
             </div>
@@ -188,47 +227,58 @@
 
           <section class="view" id="view-evidence">
             <div class="subpage-heading">
-              <div><span class="section-kicker">YOUR FILES STAY LOCAL</span><h1>Documents</h1><p>Every extracted detail keeps its source, page and location, so you can always check where it came from.</p></div>
-              <label class="upload-button">＋ Upload your files<input id="file-upload" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.txt,.md,.csv,.svg" /></label>
+              <div><span class="section-kicker" data-i18n="kicker-files-local">YOUR FILES STAY LOCAL</span><h1 data-i18n="upload-records-title">Upload Inspection Records</h1><p data-i18n="upload-records-desc">Add the documents used to verify this inspection. Every extracted detail keeps its source, page and location, so you can always check where it came from.</p></div>
+              <label class="upload-button"><span data-i18n="upload-button-label">＋ Upload Inspection Records</span><input id="file-upload" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.txt,.md,.csv,.svg" /></label>
+            </div>
+            <div class="doc-category-legend">
+              <span data-i18n="cat-inspection-report">Inspection Report</span><span data-i18n="cat-maintenance-history">Maintenance History</span><span data-i18n="cat-sop">SOP / O&amp;M Manual</span>
+              <span data-i18n="cat-drawing">Equipment Drawing</span><span data-i18n="cat-sensor">Sensor / CSV Data</span><span data-i18n="cat-photos">Inspection Photographs</span>
+              <span data-i18n="cat-failure-report">Previous Failure Report</span><span data-i18n="cat-vendor-report">Vendor Report</span>
             </div>
             <div id="document-grid" class="document-grid"></div>
             <div class="evidence-panel panel hidden" id="evidence-panel">
-              <div class="panel-label-row"><span class="panel-label">EVIDENCE FROM YOUR LATEST CHECK</span><span id="evidence-count">0 items</span></div>
+              <div class="panel-label-row"><span class="panel-label" data-i18n="evidence-panel-label">EVIDENCE FROM YOUR LATEST CHECK</span><span id="evidence-count">0 items</span></div>
               <div id="evidence-list" class="evidence-list"></div>
             </div>
           </section>
 
           <section class="view" id="view-deliverables">
             <div class="subpage-heading">
-              <div><span class="section-kicker">YOUR FILES</span><h1>Reports &amp; downloads</h1><p>Each file shows exactly which evidence it's based on.</p></div>
+              <div><span class="section-kicker" data-i18n="kicker-your-files">YOUR FILES</span><h1 data-i18n="reports-title">Inspection Reports</h1><p data-i18n="reports-desc">Each report shows exactly which evidence, SOP references and technical calculations it's based on, along with the officer decision on every finding.</p></div>
             </div>
             <div id="artifact-grid" class="artifact-grid"></div>
           </section>
 
           <section class="view" id="view-governance">
             <div class="subpage-heading">
-              <div><span class="section-kicker">PRIVACY &amp; SECURITY</span><h1>Privacy &amp; security</h1><p>See exactly what data left this computer (nothing) and how we can prove it.</p></div>
-              <span class="completed-chip" id="governance-mode">Monitoring</span>
+              <div><span class="section-kicker" data-i18n="kicker-privacy-security">PRIVACY &amp; SECURITY</span><h1 data-i18n="privacy-title">Privacy &amp; Security</h1><p data-i18n="privacy-desc">Confidential inspection documents remain local. See exactly what data left this computer (nothing) and how we can prove it.</p></div>
+              <span class="completed-chip" id="governance-mode">Checking</span>
             </div>
             <div class="governance-grid">
               <article class="governance-hero panel">
-                <span class="panel-label">NETWORK ACTIVITY</span>
-                <div class="ring-meter"><div><strong id="gov-outbound">0</strong><small>SENT TO THE INTERNET</small></div></div>
-                <h2>Nothing has been sent to the internet</h2>
+                <span class="panel-label" data-i18n="kicker-network-activity">NETWORK ACTIVITY</span>
+                <div class="ring-meter"><div><strong id="gov-outbound">0</strong><small data-i18n="ring-sent-label">SENT TO THE INTERNET</small></div></div>
+                <h2 data-i18n="nothing-sent-heading">Nothing has been sent to the internet</h2>
                 <p id="scope-note"></p>
+                <div class="privacy-facts">
+                  <div><span data-i18n="privacy-fact-1">Internet requests</span><strong id="proof-count-gov">0</strong></div>
+                  <div><span data-i18n="privacy-fact-2">External document uploads</span><strong id="external-upload-count">0</strong></div>
+                  <div><span data-i18n="privacy-fact-3">External AI APIs used</span><strong id="external-api-count">0</strong></div>
+                  <div><span data-i18n="privacy-fact-4">Documents leaving this system</span><strong id="doc-leave-count">0</strong></div>
+                </div>
               </article>
               <article class="policy-panel panel">
-                <span class="panel-label">WHAT'S PROTECTING YOUR DATA</span>
+                <span class="panel-label" data-i18n="kicker-protecting-data">WHAT'S PROTECTING YOUR DATA</span>
                 <div class="control-list">
-                  <div><i class="ok">✓</i><span><strong>AI runs on this computer only</strong><small>It never sends your documents to an outside AI service</small></span></div>
-                  <div><i class="ok">✓</i><span><strong>Temporary files are deleted automatically</strong><small>Nothing is left behind after each run</small></span></div>
-                  <div><i class="ok">✓</i><span><strong>Every report can be verified</strong><small>Each file includes proof of exactly how it was created</small></span></div>
-                  <div><i class="warn">!</i><span><strong id="firewall-control">Network-level proof needs the full setup</strong><small>This extra layer is part of the full deployment, not this quick demo</small></span></div>
+                  <div><i class="ok">✓</i><span><strong data-i18n="control-1-title">Verification runs on this computer only</strong><small data-i18n="control-1-desc">Your inspection records are never sent to an outside AI service</small></span></div>
+                  <div><i class="ok">✓</i><span><strong data-i18n="control-2-title">Temporary files are deleted automatically</strong><small data-i18n="control-2-desc">Nothing is left behind after each run</small></span></div>
+                  <div><i class="ok">✓</i><span><strong data-i18n="control-3-title">Every report can be checked</strong><small data-i18n="control-3-desc">Each file includes proof of exactly how it was created</small></span></div>
+                  <div><i class="warn">!</i><span><strong id="firewall-control">Network-level proof needs the full setup</strong><small data-i18n="control-4-desc">This extra layer is part of the full deployment, not this quick demo</small></span></div>
                 </div>
               </article>
             </div>
             <article class="audit-panel panel">
-              <div class="panel-label-row"><span class="panel-label">ACTIVITY LOG (CAN'T BE FAKED)</span><span id="audit-head">Not started</span></div>
+              <div class="panel-label-row"><span class="panel-label" data-i18n="kicker-audit-log">AUDIT LOG — WHAT HAPPENED (CAN'T BE FAKED)</span><span id="audit-head">Not started</span></div>
               <div id="audit-table" class="audit-table"></div>
             </article>
           </section>
@@ -237,13 +287,13 @@
     </div>
 
     <dialog id="evidence-dialog">
-      <button class="dialog-close" aria-label="Close">×</button>
-      <span class="section-kicker">WHERE THIS CAME FROM</span>
+      <button class="dialog-close" aria-label="Close" data-i18n-aria="dialog-close-aria">×</button>
+      <span class="section-kicker" data-i18n="dialog-kicker">WHERE THIS CAME FROM</span>
       <h2 id="dialog-title">Evidence</h2>
       <div class="source-meta" id="dialog-meta"></div>
       <blockquote id="dialog-text"></blockquote>
-      <div class="bbox-visual"><span id="bbox-region"></span><small>Highlighted area</small></div>
-      <a id="dialog-source-link" class="primary-button" target="_blank" rel="noreferrer">Open the original document <b>↗</b></a>
+      <div class="bbox-visual"><span id="bbox-region"></span><small data-i18n="bbox-highlighted">Highlighted area</small></div>
+      <a id="dialog-source-link" class="primary-button" target="_blank" rel="noreferrer"><span data-i18n="open-original-doc">Open the original document</span> <b>↗</b></a>
     </dialog>
 
     <div class="toast" id="toast" role="status"></div>
